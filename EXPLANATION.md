@@ -24,8 +24,6 @@ This was an Open Lane assessment. I used Claude (Anthropic) as a GenAI tool:
 All AI suggestions were critically evaluated, tested and modified where
 necessary before inclusion.
 
-Hannah Cossins, [student ID], 2 December 2026
-
 ## What was wrong with the script:
 
 1) Only two of the 4 cluster plots we're correctly plotted. demo_data_k4.png and 
