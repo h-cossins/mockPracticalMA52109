@@ -98,7 +98,7 @@ def run_clustering(
         sil = silhouette_score_sklearn(X, labels)
     except ValueError:
         sil = None
-    metrics["silhouette"] = sil
+    metrics["silhouette_score"] = sil
 
     # Add labels to DataFrame
     df = df.copy()
