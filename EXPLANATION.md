@@ -8,8 +8,7 @@
 ## 2) The silhouette score plot wasn't appearing in the output. The file,
 ## interface.py contains the function, run_clustering, used for this demo. This 
 ## function set the metric sil to "silhouette" in the dictionary metric. The fix was
-## to set it to "silhouette_score" instead, aligning with the string given in 
-## cluster_plot.py.
+## to set "silhouette_score" in demo to "silhouette" instead.
 ##
 ## After the fixes:
 ##

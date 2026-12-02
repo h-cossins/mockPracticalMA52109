@@ -1,3 +1,14 @@
+###
+## cluster_maker - analysis of data/simulated_data.csv
+## Hannah Cossins - University of Bath
+## December 2026
+##
+## Finds a plausible number of clusters for the simulated dataset using
+## k-means, the elbow method and silhouette scores, then saves plots and
+## the labelled data in demo_output/simulated/.
+## Run from the project root:   python demo/simulated_clustering.py
+###
+
 from __future__ import annotations
 
 import os
@@ -39,7 +50,7 @@ def plot_feature_pairs(
         Cluster labels used to colour the points; grey if None.
     """
 
-    pairs = [(a, b) for i, a in enumerate(feature_cols) for b in feature_cols[i + 1]]
+    pairs = [(a, b) for i, a in enumerate(feature_cols) for b in feature_cols[i + 1:]]
     n_cols = 3
     n_rows = -(-len(pairs) // n_cols)                     # ceiling division
     fig, axes = plt.subplots(n_rows, n_cols, figsize=(4 * n_cols, 3.5 * n_rows))
@@ -129,6 +140,7 @@ def main() -> None:
     # 4 Report
     print("\nSummary of results")
     print("------------------")
+
     display_df = metrics_df.rename(columns={"k": "Clusters (k)", "inertia": "Inertia",
                                             "silhouette": "Silhouette"})
     print(display_df.round(3).to_string(index=False))
